@@ -1,5 +1,10 @@
 name: Build launcher
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -13,3 +18,11 @@ jobs:
         with:
           name: Romeo-Ops-Launcher-fork
           path: out/*.exe
+      # Actions > Build launcher > Run workflow publishes the download for players.
+      - name: Publish release
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "launcher-${{ github.run_number }}" out/RomeoOps.exe --target "${{ github.sha }}" --latest --title "Stalker Romeo co-op launcher (build ${{ github.run_number }})" --notes-file .github/release-notes.md

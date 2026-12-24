@@ -101,7 +101,10 @@ public static class SettingsStore
     private static AppSettings Fresh() => new()
     {
         InstallFolder = @"C:\StalkerRomeo",
-        CoOp = false,
+        // Fork: this launcher is for the co-op setup, so a new user starts with everything on Auto Install.
+        AnomalySource = "Download",
+        GammaSource = "Download",
+        CoOp = true,
     };
 
     public static void Save(AppSettings settings)

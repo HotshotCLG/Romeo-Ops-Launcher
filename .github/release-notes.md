@@ -1,0 +1,16 @@
+Installs STALKER Anomaly, GAMMA, ROMEO and xrRazom co-op with our group's setup.
+
+**You need:** Windows, about 200 GB free on an SSD, and the same ROMEO `.7z` as the host.
+
+1. Download the ROMEO archive (about 33 GB). Use the same version as the host.
+2. Install the latest Microsoft Visual C++ Redistributable (x64).
+3. Download `RomeoOps.exe` below and run it. If Windows warns you, click **More info**, then **Run anyway**.
+4. In **Settings**, choose a new, empty install folder. Set Anomaly, GAMMA and xrRazom to **Auto Install**.
+5. Browse to the ROMEO `.7z`, then open **Install** and click **Start Installation**. It can take two hours or more.
+6. Type your player name when asked. The co-op add-ons are turned on for you at the end.
+7. On the **Add-ons** tab, tick any extras the host uses, such as Bigger ambushes. Low-res textures is up to you.
+8. Open Mod Organizer from the **Play** tab, pick the ROMEO profile and run **Anomaly (DX11)**.
+
+If it stops, open it again and click **Resume Install**.
+
+This is an unofficial fork of [Romeo Ops Launcher](https://github.com/itszuff/Romeo-Ops-Launcher) by itszuff. Don't ask the original authors for help with this version. All mods belong to their authors.
