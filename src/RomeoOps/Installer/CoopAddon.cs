@@ -95,6 +95,15 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
                     .Where(f=>f.EndsWith(Path.Combine("gamedata","scripts",addon.Script),StringComparison.OrdinalIgnoreCase))
                     .Select(f=>Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(f)))!).ToArray();
                 if(roots.Length!=1) throw new InvalidDataException("Unexpected "+addon.Name+" ZIP contents. Its release layout may have changed.");
+                // Fork: this launcher always installs ROMEO, which needs the add-on's ROMEO menu files on top.
+                var romeoMenu=Path.Combine(roots[0],"romeo","gamedata");
+                if(Directory.Exists(romeoMenu))
+                    foreach(var file in Directory.EnumerateFiles(romeoMenu,"*",SearchOption.AllDirectories))
+                    {
+                        var to=Path.Combine(roots[0],"gamedata",Path.GetRelativePath(romeoMenu,file));
+                        Directory.CreateDirectory(Path.GetDirectoryName(to)!);
+                        File.Copy(file,to,true);
+                    }
                 // Fork: this add-on has to be built against the player's own load order.
                 if(addon.Script==BackroomsBuild.Script)
                     await BackroomsBuild.Run(stack,roots[0],destination,digest,report,token).ConfigureAwait(false);
