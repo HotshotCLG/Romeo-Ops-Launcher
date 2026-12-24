@@ -596,9 +596,37 @@ public partial class MainWindow : Window
             var result=await Task.Run(()=>engine.RunAsync(request,cancel.Token));
             lastLog=result.LogFile ?? "";
             status=result.Success ? (verify ? "Verification complete." : "Installation complete. Open Play to launch Mod Organizer.") : result.Error ?? "Installation stopped.";
+            if(result.Success && !verify && request.InstallCoOp)
+            {
+                var skipped=await InstallRecipeAddons(cancel.Token);
+                if(skipped.Count>0) status="Installation complete, but tick these on the Add-ons tab: "+string.Join(", ",skipped);
+            }
         }
         catch(Exception ex){status=ex.Message;}
         finally {operation=null; if(closing) Close(); else Show(current);}
+    }
+    // Fork: switch on the same co-op add-ons as the recipe once a fresh install finishes.
+    private async Task<List<string>> InstallRecipeAddons(CancellationToken token)
+    {
+        var skipped=new List<string>();
+        var stack=DetectInstallation();
+        foreach(var addon in InstallPipeline.RecipeAddons())
+        {
+            if(stack==null || token.IsCancellationRequested) { skipped.Add(addon.Name); continue; }
+            try
+            {
+                await Task.Run(()=>CoopAddon.Install(stack,[addon],
+                    (item,path,stop)=>ModDbRelease.Fetch(item,path,PickBrowserDownload,stop),
+                    message=>Dispatcher.Invoke(()=>{ if(statusView!=null) statusView.Text=message; }),token,true));
+                journal.Add("Co-op add-on enabled: "+addon.Name);
+            }
+            catch(Exception ex)
+            {
+                skipped.Add(addon.Name);
+                journal.Add("Co-op add-on not installed: "+addon.Name+". "+ex.Message);
+            }
+        }
+        return skipped;
     }
     private string? AskPlayerName()
     {

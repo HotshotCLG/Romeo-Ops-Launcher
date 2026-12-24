@@ -45,6 +45,13 @@ public sealed partial class InstallPipeline
         return lines;
     }
 
+    // The MeeMaster add-ons that are switched on in the recipe's load order.
+    public static CoopAddon[] RecipeAddons()
+    {
+        var enabled = RecipeLines("modlist.txt", Encoding.UTF8).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return CoopAddon.Catalog.Where(addon => enabled.Contains("+" + addon.Folder)).ToArray();
+    }
+
     private static string RecipeArchive(InstallLayout layout, string archive) => archive == Pins.XrFileName
         ? Path.Combine(layout.Gamma, "downloads", archive)
         : Path.Combine(layout.Tools, "hotshot-mods", archive);
@@ -161,7 +168,7 @@ public sealed partial class InstallPipeline
         // Keep the player's low-res choice from the Add-ons tab.
         if (current.Contains("+" + TextureShrinker.Mod)) TextureShrinker.Apply(layout, layout.Modlist, true);
         if (absent.Count > 0)
-            _log.Warning("Now tick these on the Add-ons tab: " + string.Join(", ", absent));
+            _log.Info("Co-op add-ons still to be added: " + string.Join(", ", absent));
     }
 
     private void ApplyRecipeCoop(InstallLayout layout)
