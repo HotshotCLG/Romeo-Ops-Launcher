@@ -407,10 +407,28 @@ public sealed partial class InstallPipeline
         Report(_rangeEnd);
     }
 
+    // GAMMA's own mods are numbered, such as "109- MCM Mod Configuration Menu".
+    private static bool HasGammaMods(string gamma)
+    {
+        var mods = Path.Combine(gamma, "mods");
+        return Directory.Exists(mods) && Directory.EnumerateDirectories(mods)
+            .Count(folder => char.IsAsciiDigit(Path.GetFileName(folder)[0])) >= 100;
+    }
+
     private async Task InstallGammaAsync(string cli, InstallLayout layout, bool download, CancellationToken cancellationToken)
     {
         BeginStep("STEP 4 - INSTALLING GAMMA", 30, 78);
         var organizer = Path.Combine(layout.Gamma, "ModOrganizer.exe");
+        // Fork: a GAMMA release archive holds only the installer, not the mods. Download them in that case.
+        // The marker keeps an interrupted download from looking finished on Resume.
+        var needsMods = Path.Combine(layout.State, "gamma-needs-mods");
+        if (!download && File.Exists(organizer) && (File.Exists(needsMods) || !HasGammaMods(layout.Gamma)))
+        {
+            _log.Warning("This GAMMA copy does not include its mods, so they will be downloaded now.");
+            File.WriteAllText(needsMods, "");
+            File.Delete(Path.Combine(layout.State, "02-gamma.done"));
+            download = true;
+        }
         if (!download)
         {
             if (!File.Exists(organizer))
@@ -457,6 +475,7 @@ public sealed partial class InstallPipeline
         if (!File.Exists(Path.Combine(layout.Gamma, "ModOrganizer.exe")))
             throw new PipelineException("GAMMA install returned success, but ModOrganizer.exe is missing.");
         new StateStore(layout.State).Complete("02-gamma");
+        File.Delete(needsMods);
         _log.Success("GAMMA installed.");
         Report(_rangeEnd);
     }
