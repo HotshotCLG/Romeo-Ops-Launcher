@@ -360,7 +360,7 @@ public partial class MainWindow : Window
         Label(0,122,530,51,ready ? "Check a mod to enable it. Missing mods and required dependencies download from ModDB." :
             "Select a ROMEO installation with xrRazom enabled in Settings.",18);
         Info(109,35,"Co-op add-ons","These mods use xrRazom. Enabling DANTE, Persistent Stalkers or Med Bag also enables Master Core. Disable those mods before disabling Master Core.");
-        var feedback=Label(0,522,530,75,"",17);
+        var feedback=Label(0,546,530,51,"",17);
         using var checks=new CancellationTokenSource();
         addonChecks=checks;
         var pending=new List<Task>();
@@ -377,8 +377,32 @@ public partial class MainWindow : Window
             check.Click+=async (_,_)=>await Change(addon,check.IsChecked==true,false);
             if(local!=null && ready) pending.Add(CheckRelease(addon,local,line,y));
         }
+        var small=Put(Page,new CheckBox { Content="Low-res textures (less video memory)", FontSize=21,FontFamily=Condensed,
+            IsChecked=stack!=null && TextureShrinker.Enabled(stack), IsEnabled=stack!=null },0,506,430,30);
+        Info(440,506,"Low-res textures","Makes 1K and 2K copies of the biggest textures in a separate mod. Takes a few minutes and some disk space. Untick to go back to the originals.");
+        small.Click+=async (_,_)=>await ChangeTextures(small.IsChecked==true);
+
         try { await Task.WhenAll(pending); }
         finally { if(addonChecks==checks) addonChecks=null; }
+
+        async Task ChangeTextures(bool enabled)
+        {
+            if(operation!=null) return;
+            addonChecks?.Cancel();
+            using var stop=new CancellationTokenSource();
+            operation=stop;
+            Page.IsEnabled=false;
+            foreach(var button in nav.Values) button.IsEnabled=false;
+            try
+            {
+                await Task.Run(()=>TextureShrinker.Set(stack!,enabled,
+                    message=>Dispatcher.Invoke(()=>feedback.Text=message),stop.Token));
+            }
+            catch(OperationCanceledException) { }
+            catch(Exception ex) { if(!closing) MessageBox.Show(this,ex.Message,"Low-res textures"); }
+            finally { operation=null; Page.IsEnabled=true; }
+            if(closing) Close(); else Show("Add-ons");
+        }
 
         async Task CheckRelease(CoopAddon addon,InstalledAddon local,TextBlock line,int y)
         {

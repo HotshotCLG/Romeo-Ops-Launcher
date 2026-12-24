@@ -20,8 +20,8 @@ public static class InstallationValidation
 
         if (coop)
         {
-            var top = ModlistEditor.TopMods(layout.Modlist, 3)
-                .Where(line => line != "+" + Pins.PatchModName).Take(2).ToList();
+            var top = ModlistEditor.TopMods(layout.Modlist, 4)
+                .Where(line => line != "+" + Pins.PatchModName && line != "+" + TextureShrinker.Mod).Take(2).ToList();
             if (top.Count != 2
                 || !string.Equals(top[0], "+" + Pins.XrModName, StringComparison.Ordinal)
                 || !string.Equals(top[1], "+" + Pins.SpeedFixName, StringComparison.Ordinal))

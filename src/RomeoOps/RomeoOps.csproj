@@ -17,6 +17,7 @@
     <RuntimeHostConfigurationOption Include="RomeoOps.PortableRelease" Value="true" Condition="'$(PublishSingleFile)' == 'true' and '$(SelfContained)' == 'true'" />
     <EmbeddedResource Include="Defaults\*.ltx;Defaults\*.tsv" LogicalName="%(Filename)%(Extension)" />
     <EmbeddedResource Include="Fonts\LICENSE-*.txt" />
+    <EmbeddedResource Include="Recipe\*" LogicalName="recipe.%(Filename)%(Extension)" />
     <EmbeddedResource Include="FinishUpdate.ps1" LogicalName="FinishUpdate.ps1" />
     <Resource Include="Art\*.png;Art\seal.ico;Fonts\*.ttf" />
   </ItemGroup>

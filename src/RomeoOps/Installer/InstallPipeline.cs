@@ -47,7 +47,7 @@ public sealed partial class InstallPipeline
             EnsureGameIsClosed();
             RequireMachine();
             RequireRomeoArchive(request.RomeoArchive);
-            RequireRecipeInputs(request);
+            await FetchRecipeModsAsync(request, layout, cancellationToken).ConfigureAwait(false);
             CloseOwnMo2(layout.Gamma);
             var backup = PlayerOptions.Capture(layout,_run.Id);
             var customMods = request.Mode == PipelineMode.Verify ? CustomMods.Capture(layout, _run.Id) : null;
@@ -628,7 +628,27 @@ public sealed partial class InstallPipeline
 
         if (requested != null) throw new PipelineException("Selected xrRazom ZIP was not found: " + requested);
 
-        // Fork: the dev build is not the ModDB release, so there is no automatic download.
+        // Fork: fetch the dev build from its GitHub release; fall back to picking the file by hand.
+        _log.Info("Downloading " + Pins.XrFileName + " from GitHub.");
+        try
+        {
+            await Downloader.DownloadAsync(http, Pins.XrDownloadUrl, path, cancellationToken, null,
+                snap =>
+                {
+                    var pct = snap.Total is > 0 ? (int)(snap.Got * 100 / snap.Total.Value) : 0;
+                    ReportChild(pct, snap.Format());
+                }).ConfigureAwait(false);
+            FileHasher.AssertMatch(path, "MD5", Pins.XrMd5);
+            return path;
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested &&
+            ex is HttpRequestException or IOException or InvalidDataException or TaskCanceledException)
+        {
+            _log.Warning("The xrRazom download failed. Select the ZIP by hand to continue.");
+            _log.Detail(ex.Message);
+            if (File.Exists(path)) File.Delete(path);
+        }
+
         var local = _callbacks.PickXrArchive == null ? null : await _callbacks.PickXrArchive().ConfigureAwait(false);
         cancellationToken.ThrowIfCancellationRequested();
         if (local == null)

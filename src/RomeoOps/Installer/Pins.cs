@@ -11,6 +11,7 @@ public static class Pins
     public const string XrReferer = "https://www.moddb.com/mods/stalker-anomaly/addons/xrrazom-stalker-anomaly-co-op-slim";
     public const string XrMd5 = "41447b4aebcbf713bdad1059c64eb3bb";
     public const string XrFileName = "xrRazom-1.5-dev.60a226129d-Slim.zip";
+    public const string XrDownloadUrl = "https://github.com/Riabkov/xray-monolith-xrRazom/releases/download/v1.5-dev.60a226129d/xrRazom-1.5-dev.60a226129d-Slim.zip";
     public const string XrDevUrl = "https://drive.google.com/file/d/129gaTLgCE_p42Wu296Qi1nUhM8i8SY9d/view?usp=sharing";
 
     // The archive still contains the Greek-delta profile. MO2 uses this ASCII alias.
