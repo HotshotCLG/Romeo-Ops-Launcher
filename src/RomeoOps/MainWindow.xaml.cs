@@ -359,14 +359,14 @@ public partial class MainWindow : Window
         byline.Inlines.Add(author);
         Label(0,122,530,51,ready ? "Check a mod to enable it. Missing mods and required dependencies download from ModDB." :
             "Select a ROMEO installation with xrRazom enabled in Settings.",18);
-        Info(109,35,"Co-op add-ons","These mods use xrRazom. Enabling DANTE, Persistent Stalkers or Med Bag also enables Master Core. Disable those mods before disabling Master Core.");
+        Info(109,35,"Co-op add-ons","These mods use xrRazom. Enabling DANTE, Persistent Stalkers, Med Bag or Private Backrooms also enables Master Core. Disable those mods before disabling Master Core.");
         var feedback=Label(0,546,530,51,"",17);
         using var checks=new CancellationTokenSource();
         addonChecks=checks;
         var pending=new List<Task>();
         foreach(var (addon,index) in CoopAddon.Catalog.Select((item,i)=>(item,i)))
         {
-            int y=181+index*65;
+            int y=181+index*52;
             var local=stack==null ? null : InstalledAddon.Detect(stack,addon);
             var check=Put(Page,new CheckBox { Content=addon.Name, FontSize=21,FontFamily=Condensed,
                 IsChecked=local?.Enabled==true, IsEnabled=ready },0,y,350,30);

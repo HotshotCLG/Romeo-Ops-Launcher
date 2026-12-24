@@ -13,7 +13,8 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
         new("DANTE","dante2","zzz_dante.script",true),
         new("Persistent Stalkers","persistent-stalkers","persistent_stalkers.script",true),
         new("Med Bag","med-bag","med_bag.script",true),
-        new("Multiplayer Settings","multiplayer-settings","mp_settings.script")
+        new("Multiplayer Settings","multiplayer-settings","mp_settings.script"),
+        new("Private Backrooms","private-backrooms","private_backrooms.script",true)
     ];
 
     internal static string Ledger(InstallLayout layout) => Path.Combine(layout.State,"meemaster-enabled.txt");
@@ -48,7 +49,7 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
             throw new IOException("Enable xrRazom in the ROMEO profile first.");
         var picks=selected.ToHashSet();
         if(enable==false && !update && picks.Contains(Catalog[0]) && Catalog.Any(a=>a.NeedsCore && Enabled(stack,a)))
-            throw new IOException("Disable DANTE, Persistent Stalkers and Med Bag before disabling Master Core.");
+            throw new IOException("Disable DANTE, Persistent Stalkers, Med Bag and Private Backrooms before disabling Master Core.");
         if(!matchSelection && !update && enable!=false && picks.Any(a=>a.NeedsCore)) picks.Add(Catalog[0]);
         string work=Path.Combine(layout.Staging,"addon-"+Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(work);
@@ -94,6 +95,9 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
                     .Where(f=>f.EndsWith(Path.Combine("gamedata","scripts",addon.Script),StringComparison.OrdinalIgnoreCase))
                     .Select(f=>Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(f)))!).ToArray();
                 if(roots.Length!=1) throw new InvalidDataException("Unexpected "+addon.Name+" ZIP contents. Its release layout may have changed.");
+                // Fork: this add-on has to be built against the player's own load order.
+                if(addon.Script==BackroomsBuild.Script)
+                    await BackroomsBuild.Run(stack,roots[0],destination,digest,report,token).ConfigureAwait(false);
                 File.WriteAllText(Path.Combine(roots[0],".romeo-release"),digest);
                 File.WriteAllText(Path.Combine(roots[0],".romeo-release.md5"),md5);
                 prepared.Add((roots[0],destination));
