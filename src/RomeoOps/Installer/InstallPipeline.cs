@@ -501,7 +501,7 @@ public sealed partial class InstallPipeline
         await _run.Step("Anomaly and GAMMA repair", layout, async () =>
         {
             BeginStep("REINSTALLING ANOMALY AND GAMMA", 8, 70);
-            EnsureFreeSpace(layout);
+            EnsureFreeSpace(layout, 150);
             CloseOwnMo2(layout.Gamma);
             var resume = VerifyResume.Prepare(layout.Gamma, _run.RefreshGammaResume);
             _run.RefreshGammaResume = false;
@@ -892,7 +892,7 @@ public sealed partial class InstallPipeline
         await RunAsync(cli, new[] { "mo2", "config", "set", "selected-profile", Pins.RomeoProfile }, cancellationToken).ConfigureAwait(false);
     }
 
-    private void EnsureFreeSpace(InstallLayout layout)
+    private void EnsureFreeSpace(InstallLayout layout, int needed = Pins.MinimumFreeGb)
     {
         var root = Path.GetPathRoot(layout.Gamma);
         if (string.IsNullOrEmpty(root))
@@ -906,10 +906,10 @@ public sealed partial class InstallPipeline
         var gb = drive.AvailableFreeSpace / 1024d / 1024d / 1024d;
         var letter = drive.Name.TrimEnd('\\');
         _log.Info($"{letter} has {gb:N1} GB free.");
-        if (drive.AvailableFreeSpace >= Pins.MinimumFreeBytes)
+        if (gb >= needed)
             return;
 
-        var ok = _callbacks.Confirm($"{letter} has {gb:N1} GB free; a full GAMMA install normally needs ~150 GB free. Continue anyway?");
+        var ok = _callbacks.Confirm($"{letter} has {gb:N1} GB free; this usually needs about {needed} GB free. Continue anyway?");
         if (!ok)
             throw new PipelineException($"{letter} does not have enough free space for GAMMA.");
     }

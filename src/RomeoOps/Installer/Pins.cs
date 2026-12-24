@@ -36,7 +36,7 @@ public static class Pins
     public const string RomeoChannelUrl = "https://discord.com/channels/1186516148339081246/1554951582062215298";
     public const string ManualStep = "Launch Anomaly (DX11) through Mod Organizer, then set the xrRazom player name and hosting or network settings in the game Settings menu.";
 
-    public const long MinimumFreeBytes = 150L * 1024 * 1024 * 1024;
+    public const int MinimumFreeGb = 350;
     public const int ExpectedRomeoMods = 696;
 
     public static readonly string[] LegacyXrFiles =

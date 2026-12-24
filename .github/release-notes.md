@@ -1,6 +1,6 @@
 Installs STALKER Anomaly, GAMMA, ROMEO and xrRazom co-op with our group's setup.
 
-**You need:** Windows, about 200 GB free on an SSD, and the same ROMEO `.7z` as the host.
+**You need:** Windows, about 350 GB free on an SSD while installing (it ends up at roughly 260 to 290 GB), and the same ROMEO `.7z` as the host.
 
 1. Download the ROMEO archive (about 33 GB). Use the same version as the host.
 2. Install the latest Microsoft Visual C++ Redistributable (x64).
