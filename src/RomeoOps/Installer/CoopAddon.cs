@@ -188,6 +188,8 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
         block.AddRange(group.Values);
         block.Add("-" + LauncherSeparator);
         other.InsertRange(other.TakeWhile(line => line.StartsWith('#')).Count(), block);
+        if (other.Remove("+" + Pins.PatchModName))
+            other.Insert(other.TakeWhile(line => line.StartsWith('#')).Count(), "+" + Pins.PatchModName);
         Directory.CreateDirectory(Path.Combine(layout.Gamma, "mods", LauncherSeparator));
         if (original.SequenceEqual(other)) return;
 

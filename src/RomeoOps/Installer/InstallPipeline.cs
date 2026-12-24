@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 
 namespace RomeoOps.Installer;
 
-public sealed class InstallPipeline
+public sealed partial class InstallPipeline
 {
     private static readonly Regex AnomalyProcessRegex = new(@"^Anomaly(DX\d+)?(AVX)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly int[] RobocopySuccess = { 0, 1, 2, 3, 4, 5, 6, 7 };
@@ -47,6 +47,7 @@ public sealed class InstallPipeline
             EnsureGameIsClosed();
             RequireMachine();
             RequireRomeoArchive(request.RomeoArchive);
+            RequireRecipeInputs(request);
             CloseOwnMo2(layout.Gamma);
             var backup = PlayerOptions.Capture(layout,_run.Id);
             var customMods = request.Mode == PipelineMode.Verify ? CustomMods.Capture(layout, _run.Id) : null;
@@ -61,6 +62,7 @@ public sealed class InstallPipeline
                 CoopAddon.Restore(layout, layout.Modlist, request.InstallCoOp ? null : []);
                 if (customMods != null) CustomMods.Restore(layout, customMods, _log.Warning);
                 InstallationValidation.Validate(layout, request.InstallCoOp);
+                await ApplyRecipeAsync(request, layout, cancellationToken).ConfigureAwait(false);
                 _run.Finish(layout);
             }
             catch
@@ -582,6 +584,11 @@ public sealed class InstallPipeline
         await CopyTreeAsync(Path.Combine(root, "Anomaly", "bin"), Path.Combine(layout.Anomaly, "bin"), cancellationToken).ConfigureAwait(false);
         await CopyTreeAsync(Path.Combine(root, "Anomaly", "gamedata"), Path.Combine(layout.Anomaly, "gamedata"), cancellationToken).ConfigureAwait(false);
         await CopyTreeAsync(Path.Combine(root, "gamedata"), Path.Combine(layout.XrModDir, "gamedata"), cancellationToken).ConfigureAwait(false);
+        // Fork: the dev build keeps its GAMMA-only files in a separate folder (its FOMOD "G.A.M.M.A." option).
+        var gamma = Path.Combine(root, "gamma", "gamedata");
+        if (!Directory.Exists(gamma))
+            throw new PipelineException(@"xrRazom archive is missing gamma\gamedata.");
+        await CopyTreeAsync(gamma, Path.Combine(layout.XrModDir, "gamedata"), cancellationToken).ConfigureAwait(false);
         RemoveLegacy(layout.XrModDir);
 
         Directory.CreateDirectory(layout.Backups);
@@ -621,36 +628,13 @@ public sealed class InstallPipeline
 
         if (requested != null) throw new PipelineException("Selected xrRazom ZIP was not found: " + requested);
 
-        _log.Info("Attempting the official ModDB download for xrRazom 1.5 Slim.");
-        try
-        {
-            await ModDbRelease.FetchPinned(http, Pins.XrReferer, path, Pins.XrMd5, cancellationToken,
-                snap =>
-                {
-                    var pct = snap.Total is > 0 ? (int)(snap.Got * 100 / snap.Total.Value) : 0;
-                    ReportChild(pct, snap.Format());
-                }).ConfigureAwait(false);
-            return path;
-        }
-        catch (Exception ex) when (!cancellationToken.IsCancellationRequested && _callbacks.PickXrArchive != null &&
-            ex is HttpRequestException or IOException or InvalidDataException or TaskCanceledException)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            _log.Warning("Automated xrRazom download failed. Select the browser-downloaded ZIP to continue this run. Completed stages are saved.");
-            _log.Detail(ex.Message);
-            var local = await _callbacks.PickXrArchive().ConfigureAwait(false);
-            cancellationToken.ThrowIfCancellationRequested();
-            if (local == null) throw new OperationCanceledException("Browser download cancelled.");
-            FileHasher.AssertMatch(local, "MD5", Pins.XrMd5);
-            _log.Info("Verified the selected xrRazom archive.");
-            return local;
-        }
-        catch (Exception ex) when (ex is not OperationCanceledException)
-        {
-            throw new PipelineException(
-                $"Automated ModDB download failed or returned an unexpected file. Download xrRazom-1.5-Slim.zip from {Pins.XrReferer}, select Settings > xrRazom > Local, choose the ZIP, then Resume Install. Completed stages are saved. Details: {ex.Message}",
-                ex);
-        }
+        // Fork: the dev build is not the ModDB release, so there is no automatic download.
+        var local = _callbacks.PickXrArchive == null ? null : await _callbacks.PickXrArchive().ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (local == null)
+            throw new PipelineException("Download " + Pins.XrFileName + " (in HotshotMods: " + Pins.XrDevUrl + "), select it under Settings > xrRazom > Local, then Resume Install.");
+        FileHasher.AssertMatch(local, "MD5", Pins.XrMd5);
+        return local;
     }
 
     private async Task FinishAsync(

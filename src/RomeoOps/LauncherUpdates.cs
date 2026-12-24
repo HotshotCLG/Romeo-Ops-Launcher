@@ -24,6 +24,9 @@ public partial class MainWindow
 
     private async Task CheckLauncherUpdate(bool manual)
     {
+        // Fork: never replace this build with the upstream release.
+        if (manual) MessageBox.Show(this, "Updates are turned off in this fork.", "Launcher updates");
+        return;
         if (checkingRelease || operation != null) return;
         checkingRelease = true;
         Border? overlay = null;

@@ -253,7 +253,7 @@ public partial class MainWindow : Window
         if (id=="romeo")
         {
             var source=Outline(Action(Page,0,y+20,145,29,"OPEN DOWNLOADS",()=>{
-                if(id=="romeo") ShowRomeoDownloads(); else Open(Pins.XrReferer);
+                if(id=="romeo") ShowRomeoDownloads(); else Open(Pins.XrDevUrl);
             }));
             AutomationProperties.SetName(source,id+" Open downloads");
             source.ToolTip="Open download sources, then select the downloaded archive with Browse";
@@ -561,7 +561,8 @@ public partial class MainWindow : Window
             InstallCoOp=settings.CoOp, DownloadGamma=settings.GammaSource=="Download", DownloadAnomaly=settings.AnomalySource=="Download",
             CreateSnapshots=settings.CreateSnapshots,PreserveUser=settings.PreserveUser,PreserveMcm=settings.PreserveMcm };
         var engine=new InstallPipeline(new PipelineCallbacks {
-            PickXrArchive=()=>PickBrowserDownload("xrRazom 1.5 Slim", Pins.XrReferer),
+            PickXrArchive=()=>PickBrowserDownload("xrRazom 1.5 dev (HotshotMods)", Pins.XrDevUrl),
+            AskPlayerName=()=>Dispatcher.Invoke(()=>AskPlayerName()),
             Log=line=>journal.Add(line.Display),
             Progress=p=>Dispatcher.Invoke(()=>{percent=Math.Clamp(p.Percent,0,100); status=$"{percent}%   {p.Step}\n{p.Detail}"; if(statusView!=null) statusView.Text=status; if(meter!=null) meter.Value=percent;}),
             Confirm=message=>Dispatcher.Invoke(()=>MessageBox.Show(this,message,"ROMEO OPS",MessageBoxButton.YesNo,MessageBoxImage.Question)==MessageBoxResult.Yes)
@@ -574,6 +575,20 @@ public partial class MainWindow : Window
         }
         catch(Exception ex){status=ex.Message;}
         finally {operation=null; if(closing) Close(); else Show(current);}
+    }
+    private string? AskPlayerName()
+    {
+        var box = new TextBox { Margin = new Thickness(0, 8, 0, 8), MaxLength = 24 };
+        var ok = new Button { Content = "OK", IsDefault = true, Width = 80, HorizontalAlignment = HorizontalAlignment.Right };
+        var panel = new StackPanel { Margin = new Thickness(16) };
+        panel.Children.Add(new TextBlock { Text = "Your co-op player name" });
+        panel.Children.Add(box);
+        panel.Children.Add(ok);
+        var dialog = new Window { Title = "ROMEO OPS", Content = panel, Owner = this, Width = 320,
+            SizeToContent = SizeToContent.Height, ResizeMode = ResizeMode.NoResize,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        ok.Click += (_, _) => dialog.DialogResult = true;
+        return dialog.ShowDialog() == true ? box.Text : null;
     }
     private void OpenLogs()
     {
