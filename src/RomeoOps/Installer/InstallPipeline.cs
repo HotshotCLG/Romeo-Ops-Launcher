@@ -42,6 +42,16 @@ public sealed partial class InstallPipeline
             using var gate = SavedRun.Lock(layout);
             var pending = SavedRun.Read(layout.Root);
             _run = SavedRun.ForRequest(request, pending);
+            // Fork: an install saved before GAMMA's mods were downloaded has to go back to the GAMMA step.
+            if (request.Mode == PipelineMode.Install && _run.Done.Contains("GAMMA files") && !HasGammaMods(layout.Gamma))
+            {
+                _log.Warning("Saved progress is missing GAMMA's mods. Going back to the GAMMA step.");
+                _run.Done.RemoveWhere(step => step != "Anomaly files");
+                // Without a finished marker ROMEO and xrRazom are applied again on top of the new GAMMA files.
+                File.Delete(Path.Combine(layout.State, "03-romeo.done"));
+                File.Delete(Path.Combine(layout.State, "04-xrrazom.done"));
+                if (request.DownloadGamma) File.Delete(Path.Combine(layout.State, "02-gamma.done"));
+            }
             if (pending == null && request.Mode == PipelineMode.Install && ExistingStack.HasInstallation(layout))
                 throw new PipelineException("An installation already exists here. Use Verify / Fix.");
             EnsureGameIsClosed();
