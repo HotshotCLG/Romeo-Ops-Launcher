@@ -360,7 +360,7 @@ public partial class MainWindow : Window
         Label(0,122,530,51,ready ? "Check a mod to enable it. Missing mods and required dependencies download from ModDB." :
             "Select a ROMEO installation with xrRazom enabled in Settings.",18);
         Info(109,35,"Co-op add-ons","These mods use xrRazom. Enabling DANTE, Persistent Stalkers, Med Bag or Private Backrooms also enables Master Core. Disable those mods before disabling Master Core.");
-        var feedback=Label(0,546,530,51,"",17);
+        var feedback=Label(0,564,530,30,"",17);
         using var checks=new CancellationTokenSource();
         addonChecks=checks;
         var pending=new List<Task>();
@@ -380,12 +380,25 @@ public partial class MainWindow : Window
         var small=Put(Page,new CheckBox { Content="Low-res textures (less video memory)", FontSize=21,FontFamily=Condensed,
             IsChecked=stack!=null && TextureShrinker.Enabled(stack), IsEnabled=stack!=null },0,506,430,30);
         Info(440,506,"Low-res textures","Makes 1K and 2K copies of the biggest textures in a separate mod. Takes a few minutes and some disk space. Untick to go back to the originals.");
-        small.Click+=async (_,_)=>await ChangeTextures(small.IsChecked==true);
+        small.Click+=async (_,_)=>
+        {
+            bool on=small.IsChecked==true;
+            await ChangeExtra("Low-res textures",token=>TextureShrinker.Set(stack!,on,
+                message=>Dispatcher.Invoke(()=>feedback.Text=message),token));
+        };
+        var ambush=Put(Page,new CheckBox { Content="Bigger ambushes (scales with players)", FontSize=21,FontFamily=Condensed,
+            IsChecked=ready && AmbushSize.Enabled(stack!), IsEnabled=ready },0,534,430,30);
+        Info(440,534,"Bigger ambushes","RE:DONE Ambush Size with player scaling. Scripted ambushes get 1.5x enemies with 2 players, 2x with 3 and 2.5x with 4 or more. The host can change this in MCM under RE:DONE A-Life Performance. Everyone in the session should have the same setting ticked.");
+        ambush.Click+=async (_,_)=>
+        {
+            bool on=ambush.IsChecked==true;
+            await ChangeExtra("Bigger ambushes",_=>AmbushSize.Set(stack!,on));
+        };
 
         try { await Task.WhenAll(pending); }
         finally { if(addonChecks==checks) addonChecks=null; }
 
-        async Task ChangeTextures(bool enabled)
+        async Task ChangeExtra(string title,Action<CancellationToken> change)
         {
             if(operation!=null) return;
             addonChecks?.Cancel();
@@ -395,11 +408,10 @@ public partial class MainWindow : Window
             foreach(var button in nav.Values) button.IsEnabled=false;
             try
             {
-                await Task.Run(()=>TextureShrinker.Set(stack!,enabled,
-                    message=>Dispatcher.Invoke(()=>feedback.Text=message),stop.Token));
+                await Task.Run(()=>change(stop.Token));
             }
             catch(OperationCanceledException) { }
-            catch(Exception ex) { if(!closing) MessageBox.Show(this,ex.Message,"Low-res textures"); }
+            catch(Exception ex) { if(!closing) MessageBox.Show(this,ex.Message,title); }
             finally { operation=null; Page.IsEnabled=true; }
             if(closing) Close(); else Show("Add-ons");
         }
