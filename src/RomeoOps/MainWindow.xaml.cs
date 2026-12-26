@@ -379,7 +379,13 @@ public partial class MainWindow : Window
             modPage.ToolTip = "Open "+addon.Name+" on ModDB";
             var line=Label(21,y+28,400,24,local?.Caption ?? "Not installed",15);
             check.Click+=async (_,_)=>await Change(addon,check.IsChecked==true,false);
-            if(local!=null && ready) pending.Add(CheckRelease(addon,local,line,y));
+            if(local!=null && ready && BackroomsBuild.RoomsOutdated(addon,local))
+            {
+                line.Text="New shared rooms. Everyone must update.";
+                Action(Page,440,y+7,90,32,"UPDATE",async ()=>await ChangeExtra("Private Backrooms",
+                    token=>BackroomsBuild.Rebuild(stack!,local,message=>Dispatcher.Invoke(()=>feedback.Text=message),token).GetAwaiter().GetResult()));
+            }
+            else if(local!=null && ready) pending.Add(CheckRelease(addon,local,line,y));
         }
         var small=Put(Page,new CheckBox { Content="Low-res textures (less video memory)", FontSize=21,FontFamily=Condensed,
             IsChecked=stack!=null && TextureShrinker.Enabled(stack), IsEnabled=stack!=null },0,506,430,30);

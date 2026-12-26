@@ -1,0 +1,62 @@
+{
+  "l01_escape": {
+    "id": "rookie_village",
+    "placement_point": "-205,,-145",
+    "room_size": "10,8",
+    "rooms": 5,
+    "floor_texture": "grnd\\grnd_dirt_dust_0.dds",
+    "wall_texture": "briks\\briks_br1.dds",
+    "ceiling_texture": "crete\\crete_beton_dirt_01.dds",
+    "door_coordinates": "-215.66,-23.2,-122.79,90",
+    "add_door": true,
+    "storage": "shared_room"
+  },
+  "l05_bar": {
+    "id": "bar",
+    "placement_point": "104,,70",
+    "room_size": "10,8",
+    "storage": "shared_room",
+    "rooms": 5,
+    "floor_texture": "wood\\wood_plank6_soc.dds",
+    "wall_texture": "briks\\briks_inside_03.dds",
+    "ceiling_texture": "crete\\crete_beton_7.dds",
+    "door_coordinates": "104,0.2,68.2,180",
+    "add_door": false
+  },
+  "jupiter": {
+    "id": "jupyter",
+    "placement_point": "-50,,200",
+    "room_size": "10,8",
+    "rooms": 5,
+    "floor_texture": "crete\\crete_floor4a.dds",
+    "wall_texture": "crete\\crete_walls_old_01.dds",
+    "ceiling_texture": "crete\\crete_beton_4.dds",
+    "add_door": true,
+    "door_coordinates": "-55,-0.4,203,180",
+    "storage": "shared_room"
+  },
+  "l07_military": {
+    "id": "army_warehouse",
+    "placement_point": "-24,,-33",
+    "room_size": "10,8",
+    "storage": "shared_room",
+    "rooms": 5,
+    "floor_texture": "crete\\crete_floor4a.dds",
+    "wall_texture": "briks\\briks_br1.dds",
+    "ceiling_texture": "crete\\crete_beton_4.dds",
+    "door_coordinates": "-23.97,-7.36,-32.74,353",
+    "add_door": true
+  },
+  "k00_marsh": {
+    "id": "great_swamps",
+    "placement_point": "-181,,-319",
+    "room_size": "10,8",
+    "storage": "shared_room",
+    "rooms": 5,
+    "floor_texture": "wood\\wood_plank6_soc.dds",
+    "wall_texture": "briks\\briks_inside_03.dds",
+    "ceiling_texture": "crete\\crete_beton_7.dds",
+    "door_coordinates": "-181.57,0.83,-319.13,0",
+    "add_door": true
+  }
+}

@@ -132,6 +132,9 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
                 File.WriteAllLines(ledger+".new",managed);
                 File.Move(ledger+".new",ledger,true);
                 Restore(layout,stack.Profile,changes);
+                // Fork: freshly built rooms are shared, so bring along what this player stored in the old ones.
+                if(prepared.Any(item=>File.Exists(Path.Combine(item.Destination,"gamedata","scripts",BackroomsBuild.Script))))
+                    BackroomsProfile.MigrateAll(layout);
             }
             catch
             {
