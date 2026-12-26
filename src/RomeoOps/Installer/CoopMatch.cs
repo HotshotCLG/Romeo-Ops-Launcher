@@ -22,7 +22,7 @@ public sealed class CoopMatch
         var protectedEntries = original.Where(s=>s.StartsWith('*')).Select(s=>s[1..]).ToHashSet(Names);
         var desired = new List<string>();
         var catalog = CoopAddon.Catalog.ToDictionary(a=>a.Folder,Names);
-        foreach (var name in target.LoadOrder)
+        foreach (var name in target.LoadOrder.Where(CoopSetup.Shared))
         {
             if (protectedEntries.Contains(name)) { result.manual.Add("MO2 manages this entry: "+name); continue; }
             if (Names.Equals(name,Pins.XrModName) && !stack.CoOp)
@@ -48,7 +48,10 @@ public sealed class CoopMatch
                     }
                 }
             }
-            if (present || result.downloads.Any(a=>Names.Equals(a.Folder,name)))
+            // Fork: this mod is built into the launcher, so it never has to be installed by hand.
+            bool bundled = !present && Names.Equals(name,AmbushSize.Mod);
+            if (bundled) result.actions.Add("Install "+name);
+            if (present || bundled || result.downloads.Any(a=>Names.Equals(a.Folder,name)))
             {
                 desired.Add(localName ?? name);
                 if (!enabled.Contains(name)) result.actions.Add("Enable "+name);
@@ -90,7 +93,7 @@ public sealed class CoopMatch
         int lastSlot = -1;
         foreach (var line in original)
         {
-            if (line.Length > 1 && line[0] is '+' or '-')
+            if (line.Length > 1 && line[0] is '+' or '-' && CoopSetup.Shared(line[1..]))
             {
                 if (active.Contains(line[1..]))
                 {
@@ -145,6 +148,8 @@ public sealed class CoopMatch
         using var gate=SavedRun.Lock(stack.Layout);
         CoopAddon.RequireIdle(stack.Layout);
         token.ThrowIfCancellationRequested();
+        if (target.LoadOrder.Contains(AmbushSize.Mod,Names) && !Directory.Exists(Path.Combine(stack.Layout.Gamma,"mods",AmbushSize.Mod)))
+            AmbushSize.Extract(stack.Layout);
         var fresh=Plan(stack,target);
         if (fresh.downloads.Count>0) throw new IOException("A requested release is still missing. Compare the setup again.");
         var original=File.ReadAllLines(stack.Profile);

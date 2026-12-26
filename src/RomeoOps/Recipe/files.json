@@ -9612,6 +9612,11 @@
                   },
                   {
                       "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\anims\\camera_effects\\xrr_emote_fade.ppe",
+                      "hash":  "E89803D44011F0268A2E1419D8162C953D519CAE6F0227A3611FE1EB90A034B8"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\anims\\camera_effects\\xrr_leer_rescue_cam.anm",
                       "hash":  "9D0BFBB2B4BB3058272F86DB6D1B252C621FE6A664668281DD2A76818202B17C"
                   },
@@ -9647,13 +9652,8 @@
                   },
                   {
                       "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\configs\\mod_system_zzzzzzzzzzzzzzzzzz_gfy_v2_world_position_fixes.ltx",
-                      "hash":  "BA8DF08CA899BFE6C4D2B94A6AEDCA5B9701B620C162E075E2ECE25873E666E2"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\configs\\mod_system_zzzzzzzzzzzzzz_xagna_m_stalker.ltx",
-                      "hash":  "F1C4290EB8A80F29DAE4ACF8CCCE84CED49FEA546CB90938D0778D0833D15FE8"
+                      "path":  "gamedata\\configs\\mod_system_zzz_xagna_items_pos.ltx",
+                      "hash":  "01CF058FA69CA0EC8815ADFA85352B9B78B927CE5E1FF989F7E9AA7F4AFE601E"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -9662,13 +9662,23 @@
                   },
                   {
                       "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\configs\\mod_system_zzz_xagna_items_pos.ltx",
-                      "hash":  "01CF058FA69CA0EC8815ADFA85352B9B78B927CE5E1FF989F7E9AA7F4AFE601E"
+                      "path":  "gamedata\\configs\\mod_system_zzzzzzzzzzzzzz_xagna_m_stalker.ltx",
+                      "hash":  "F1C4290EB8A80F29DAE4ACF8CCCE84CED49FEA546CB90938D0778D0833D15FE8"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\configs\\mod_system_zzzzzzzzzzzzzzzzzz_gfy_v2_world_position_fixes.ltx",
+                      "hash":  "BA8DF08CA899BFE6C4D2B94A6AEDCA5B9701B620C162E075E2ECE25873E666E2"
                   },
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\configs\\plugins\\mod_encyclopedia_interactivity_xrr_powered_exos.ltx",
                       "hash":  "1EF77166F9313845DF6EEE2D562DF3D10B334C586EB4725A0E3A4131C5F9DD77"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\configs\\text\\eng\\atmos_hashed_alpha_mcm.xml",
+                      "hash":  "7E869E3E7112146319DF460926014464C339651876A96DAFF0C9F2F74DE80D2F"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -9683,7 +9693,7 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\configs\\text\\eng\\ui_xrrazom.xml",
-                      "hash":  "B9451E599FBA13845F2371E4188F7161F4E234FA5D74BB45C316697C5BE87C6A"
+                      "hash":  "7E38DDBF85FC36C98208FA57D6DCC2C8DDE3CC2438CF8469345725E91BE49B02"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -9703,7 +9713,7 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\configs\\text\\rus\\ui_xrrazom.xml",
-                      "hash":  "9EABC005E74AFE9DD735809D14EA55C82E0676A553A731369596273EB1A3C5CF"
+                      "hash":  "6D1E472988BDBCEE3CC30F9C36DDBBFF65E961EE99EB243106E29018AFFB05C6"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -9718,7 +9728,7 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\configs\\text\\ukr\\ui_xrrazom.xml",
-                      "hash":  "ED5787B375D23099B4C4058C0651E6A2CAA6F8E4FD7CB0990285A175538B9D1F"
+                      "hash":  "5BEF05A22D8C564AFA3CDDE168C45802A5D464828482F5050E0C0046281B6BC4"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -9738,12 +9748,32 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\configs\\ui\\map_spots_xrr.xml",
-                      "hash":  "7F5D11792E898A221F7703A69591B878FD09CFF4A6A93FE1068F856DDE0B822B"
+                      "hash":  "D35B80DB797F2DB844E305524C4C9A7D3BBE05369590E934DE7302486AABD46D"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\configs\\ui\\textures_descr\\ui_xrr_emote_wheel.xml",
+                      "hash":  "6A045B44188AB17BF91AE954631EE41BDB9FB4BB0C57C743AB05483AE753D126"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\configs\\ui\\textures_descr\\ui_xrrazom.xml",
+                      "hash":  "7D51A1630E471E5397483992F2C38C457B6C4AF6659C529B8A742C040E6FA861"
                   },
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\configs\\ui\\ui_mm_xrr_peer_faction.xml",
                       "hash":  "413090EB4039792A7C39B6539CFFB4F31A113AB966B1A1E7075930F7C45ED953"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\configs\\ui\\ui_xrr_emote_wheel.xml",
+                      "hash":  "E311F23456FD200751C586715D420EB265B0F9946109EE4C1052981009DE375E"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\configs\\ui\\ui_xrr_map_mark.xml",
+                      "hash":  "5E966821C215B4A337FC692FD05540A752623532BCEA137081FEF52EAD25B161"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -9759,16 +9789,6 @@
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\configs\\ui\\ui_xrrazom_message_box.xml",
                       "hash":  "7663AEA92B5F6138D2E96FF9DDF94EF00587D4317D3691AF09692DD6E09DD956"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\configs\\ui\\ui_xrr_map_mark.xml",
-                      "hash":  "5E966821C215B4A337FC692FD05540A752623532BCEA137081FEF52EAD25B161"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\configs\\ui\\textures_descr\\ui_xrrazom.xml",
-                      "hash":  "3477BFFC52C796835B2C8A0730343C07CC073BD2707AD497B6FC0E5AB12E601E"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -9872,6 +9892,46 @@
                   },
                   {
                       "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_dorn_prone.omf",
+                      "hash":  "A5B1132C448BB863C73FBAB6889439F130723A1404AB803B777300EA903877DE"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_car_anims.omf",
+                      "hash":  "7AE59329FDD07216CDB5C515DC67CECBD3C0E6C3480016499216CC8CD38B54DF"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_emote_anims.omf",
+                      "hash":  "12184FEB33D2F112A1781E8876F68ED31DE26C85E8FD67EEE618883B9333F48D"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_outfit_anims.omf",
+                      "hash":  "55DF15B15A8D2A4582C4926C8EC058CE92E0B787B1AE5AB6FC27EEA56DFB39E8"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_rescue_anims.omf",
+                      "hash":  "88CC34216216509424DD4AFB24137FBE95A854AEDC04E2898DDA666A72F7264C"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_search_anims.omf",
+                      "hash":  "C45ACC8DEF74AD46B3A57CDB8A66F9CAD515AC32DB406592CB32F39641028318"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_proxy_player.omf",
+                      "hash":  "7C4189049BA6E83B6520C5BA5E9C6BEEF661078BE663E8210E47B958276DA54A"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_wounded.omf",
+                      "hash":  "3C561C2C2B0747924E3625DBE0E7CBCBDD836DB944FDC496DB96A73639176361"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\meshes\\actors\\soldier_animation.omf",
                       "hash":  "EEC580628688A40C9615310A59D9402AE17FEED8029D19FCBA38BD2B661CD9A0"
                   },
@@ -9922,41 +9982,6 @@
                   },
                   {
                       "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_dorn_prone.omf",
-                      "hash":  "A5B1132C448BB863C73FBAB6889439F130723A1404AB803B777300EA903877DE"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_car_anims.omf",
-                      "hash":  "7AE59329FDD07216CDB5C515DC67CECBD3C0E6C3480016499216CC8CD38B54DF"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_outfit_anims.omf",
-                      "hash":  "55DF15B15A8D2A4582C4926C8EC058CE92E0B787B1AE5AB6FC27EEA56DFB39E8"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_rescue_anims.omf",
-                      "hash":  "88CC34216216509424DD4AFB24137FBE95A854AEDC04E2898DDA666A72F7264C"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_leer_search_anims.omf",
-                      "hash":  "C45ACC8DEF74AD46B3A57CDB8A66F9CAD515AC32DB406592CB32F39641028318"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_proxy_player.omf",
-                      "hash":  "7C4189049BA6E83B6520C5BA5E9C6BEEF661078BE663E8210E47B958276DA54A"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\meshes\\actors\\modded_stalker_animations\\xrr_wounded.omf",
-                      "hash":  "3C561C2C2B0747924E3625DBE0E7CBCBDD836DB944FDC496DB96A73639176361"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\meshes\\anomaly_weapons\\hud_hands_animation\\xrr_hoc_medkit_hud_hand.omf",
                       "hash":  "5D29029F99BD621888B0EF43D3495A0E0B7ED5AF98A492ECA736E81CF01F6715"
                   },
@@ -9997,6 +10022,16 @@
                   },
                   {
                       "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\scripts\\atmos_hashed_alpha_imgui.script",
+                      "hash":  "7AB55FBA072B2EDE36D8ED3C369F1F513A963125090A50D9570532E6E393B1BF"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\scripts\\atmos_hashed_alpha_mcm.script",
+                      "hash":  "A0886E4A36E9CE0A86920BB8319FA505E057506E4B0985573F7D59BC334CF2D7"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\ea_prefetcher.script",
                       "hash":  "C05B5DD10B8FC61EC41101D783FF709F121AE2B4C62EE53C754E38C185D1552D"
                   },
@@ -10018,7 +10053,7 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\modxml_xrr_options.script",
-                      "hash":  "CE1BCA5626D138CE13A9746C005E363393F168CAB5992F1A8A7F6C6D8B25AB3E"
+                      "hash":  "94BFF28FBD0C6FD3CBDD77BF1FF8BC90D1F868D318CA6C85236757DA2EE140AB"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -10072,6 +10107,11 @@
                   },
                   {
                       "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\scripts\\xrr_emotes.script",
+                      "hash":  "B99A390D957EE083C31C2B8DBB5EE3DAC59E528B04D3358D08B3328FA22471EB"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\xrr_group_action.script",
                       "hash":  "16BE2337EF04C1B1FADDD2C711484B20E615EEF59E868F61A79F60E3197D1BBD"
                   },
@@ -10088,7 +10128,7 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\xrr_map_marks.script",
-                      "hash":  "69312C520CA46637A189F8E70047114F1E77229135AD9E0E336201D247467C11"
+                      "hash":  "3443C36C5721773482A1DA333B66FD2F90E25334D4B0C3A2545029CF44C2C363"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -10297,13 +10337,13 @@
                   },
                   {
                       "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\scripts\\xrr_patch_killing_friends.script",
-                      "hash":  "69CC46222C1340FD3B4D5C0E28E15467A1F78F32BAED1B81804CAC13CFF45010"
+                      "path":  "gamedata\\scripts\\xrr_patch_kill_tracker.script",
+                      "hash":  "77474101709B9CC360B6FE4434B9A56AD2061AFC1C5D26AA0E98C7D4DB52CC17"
                   },
                   {
                       "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\scripts\\xrr_patch_kill_tracker.script",
-                      "hash":  "77474101709B9CC360B6FE4434B9A56AD2061AFC1C5D26AA0E98C7D4DB52CC17"
+                      "path":  "gamedata\\scripts\\xrr_patch_killing_friends.script",
+                      "hash":  "69CC46222C1340FD3B4D5C0E28E15467A1F78F32BAED1B81804CAC13CFF45010"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -10373,7 +10413,7 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\xrr_patch_oleh_movement.script",
-                      "hash":  "C5B8C799E9FF53DA877F11AA4ADDF893EB5BE6D6E179BBB8373C314C85C52EFF"
+                      "hash":  "F437CE7BF968B5A478FF8A6931712DCB145E8B70DCC176464093D5C14754D82B"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -10398,12 +10438,7 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\xrr_patch_peer_world_init.script",
-                      "hash":  "BD034DFF74E78C86CFE4EA9AE8D3E408F961E771EA789AC00236B29CBA0BD8BC"
-                  },
-                  {
-                      "mod":  "xrRazom Co-op",
-                      "path":  "gamedata\\scripts\\xrr_patch_quests.script",
-                      "hash":  "CF575F22B841CB42AA6B4F0FECE3BA6B3500E96FCAD8A883E76A68EA5E3CC7FD"
+                      "hash":  "7D5F9C84AAA6E6C476820BD78DC681D73BA5A648380663FA80C3C48EB694C447"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -10419,6 +10454,11 @@
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\xrr_patch_quest_story_effects.script",
                       "hash":  "B74F03621C671C0E7C3E5DF91CCD031E16392F3EB8E34BCF65CF8E3BBB7EE9AA"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\scripts\\xrr_patch_quests.script",
+                      "hash":  "CF575F22B841CB42AA6B4F0FECE3BA6B3500E96FCAD8A883E76A68EA5E3CC7FD"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -10528,7 +10568,7 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\xrr_patch_wearable_devices.script",
-                      "hash":  "321D2918839DD150B4C81F41241932E6FDDF09DA16C188DBAF2A12957CDE9C40"
+                      "hash":  "DB704403FEE64FE2D1AE16DD11B16EF5BC82D3E8C42BB230B978C0E51DFE8991"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -10613,12 +10653,77 @@
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\xrr_wounded.script",
-                      "hash":  "8EBAE3DCED4A6253E7B5D1F5A9A31F040CD4C295000E29495FEB1DE45850461B"
+                      "hash":  "4CC4A7D21D2A8E3A5761E3D1A9C6F9B61D0F06D58751A8A1A180A0160016277C"
                   },
                   {
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\scripts\\zzz_xagna_overrides.script",
                       "hash":  "0F88515F86D55156A932EA75EA7582AF53EC1614C57C58CD33463BC96AEB9143"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\common_iostructs.h",
+                      "hash":  "0F3527F0E98FA014782A7C2AC352ABBC70BB537F523E4DFBA4A6A88DDD189EE4"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_base_aref_bump-hq.ps",
+                      "hash":  "0AFAAAD19442379E93D3B02161EFDA64DFF0B1137AF0E36BF235B2F78BB81F0D"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_base_aref_bump.ps",
+                      "hash":  "28E059C9FB3455147BF0B0D0F180F124024D42EEBD38BBC9C6D1CC004E5DB9D3"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_base_aref_flat.ps",
+                      "hash":  "ED00AC2CA5499481CD78B1553DBF65AFDEE13686D1ADB353057CFF47365F678F"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_detail_s_flat.vs",
+                      "hash":  "6AF907A599F80BB39068127CB064B0F0F0F3A86A2794F56F8C80CAA9BFE25914"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_detail_w_flat.vs",
+                      "hash":  "C754764F520BA8D0B4776074C835576BC615ADEEC5B900C1B2F1FBA3A2E26828"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_grass.ps",
+                      "hash":  "6E97038D48F7DF8ECDDBEC7E95145B23208FC2CD29E0D236FA04D1B139C81D6F"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_intancing_grass.ps",
+                      "hash":  "04B0D3273219A414DE19085CE5FFD784EA0930CA54FB07CE6F81ABFFE6EAD344"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_tree_branch_aref_bump-hq.ps",
+                      "hash":  "925A44853E2A83BA08470538774CD67663ACADAA3EBEEC3007E21B690BD517AE"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\deffer_tree_branch_aref_flat.ps",
+                      "hash":  "561B7D1841B76CBF286540A4DE66ED8F16F67087C9082F6C809A7AED81297175"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\details_blend.s",
+                      "hash":  "E094BF1D9EEE8677D80F546B0058561F666C0AB6CD87BE986931898E4C5557A2"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\shaders\\r3\\hashed_alpha.h",
+                      "hash":  "D94558FA4E96194796849E4B26345FF74617A0F5FC85282905BDAEF9F9A69EEC"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\sounds\\xrr_emotes\\clapping.ogg",
+                      "hash":  "5F515352502954E743F68598CC15D14AA60CD1F7F3C894C95625AA013DBF0C09"
                   },
                   {
                       "mod":  "xrRazom Co-op",
@@ -10704,6 +10809,11 @@
                       "mod":  "xrRazom Co-op",
                       "path":  "gamedata\\textures\\item\\item_pda_lp\\item_pda.dds",
                       "hash":  "B6701D571BAD090C7E33FF72831ACB3E76AECDE838F8B912CCD41D2B6024F966"
+                  },
+                  {
+                      "mod":  "xrRazom Co-op",
+                      "path":  "gamedata\\textures\\ui\\ui_xrr_emote_wheel.dds",
+                      "hash":  "7E9B2B7D7F646927529810C787093333A1BC67CF4BC57CB652FC3364CFBD50A7"
                   },
                   {
                       "mod":  "xrRazom Co-op",

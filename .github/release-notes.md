@@ -13,4 +13,6 @@ Installs STALKER Anomaly, GAMMA, ROMEO and xrRazom co-op with our group's setup.
 
 If it stops, open it again and click **Resume Install**.
 
+**Already installed?** Download the new `RomeoOps.exe`, close the game and Mod Organizer, then open **Add-ons** and click **Update xrRazom**. Everyone in a session needs the same xrRazom version.
+
 This is an unofficial fork of [Romeo Ops Launcher](https://github.com/itszuff/Romeo-Ops-Launcher) by itszuff. Don't ask the original authors for help with this version. All mods belong to their authors.

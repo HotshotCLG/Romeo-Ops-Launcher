@@ -9,10 +9,11 @@ public static class Pins
     public const string CliProfile = "stalker-romeo-xrrazom";
 
     public const string XrReferer = "https://www.moddb.com/mods/stalker-anomaly/addons/xrrazom-stalker-anomaly-co-op-slim";
-    public const string XrMd5 = "41447b4aebcbf713bdad1059c64eb3bb";
-    public const string XrFileName = "xrRazom-1.5-dev.60a226129d-Slim.zip";
-    public const string XrDownloadUrl = "https://github.com/Riabkov/xray-monolith-xrRazom/releases/download/v1.5-dev.60a226129d/xrRazom-1.5-dev.60a226129d-Slim.zip";
-    public const string XrDevUrl = "https://drive.google.com/file/d/129gaTLgCE_p42Wu296Qi1nUhM8i8SY9d/view?usp=sharing";
+    public const string XrVersion = "1.6";
+    public const string XrMd5 = "7967a6e86205ac99ffd62f55351707dd";
+    public const string XrFileName = "xrRazom-1.6-Slim.zip";
+    public const string XrDownloadUrl = "https://github.com/Riabkov/xray-monolith-xrRazom/releases/download/v1.6/xrRazom-1.6-Slim.zip";
+    public const string XrReleaseUrl = "https://github.com/Riabkov/xray-monolith-xrRazom/releases/tag/v1.6";
 
     // The archive still contains the Greek-delta profile. MO2 uses this ASCII alias.
     public const string RomeoRelease = "2026-11-09-001";

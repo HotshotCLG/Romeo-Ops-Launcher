@@ -247,13 +247,13 @@ public partial class MainWindow : Window
         bool game = id is "anomaly" or "gamma";
         Info(id=="anomaly" ? 61 : id=="gamma" ? 64 : id=="romeo" ? 44 : 101,y-5,id,
             game ? "Use an existing installation folder, select a local ZIP / 7z, or install automatically."
-                : id=="xrrazom" ? "Automatically download the verified Slim ZIP from ModDB, select a local ZIP, or disable co-op. If ModDB blocks the request, a browser download is offered."
+                : id=="xrrazom" ? "Automatically download the verified Slim ZIP from GitHub, select a local ZIP, or disable co-op. If the download fails, a browser download is offered."
                 : "Open the download source, save the archive, then select it with Browse. The launcher installs the archive.");
         int x=0;
         if (id=="romeo")
         {
             var source=Outline(Action(Page,0,y+20,145,29,"OPEN DOWNLOADS",()=>{
-                if(id=="romeo") ShowRomeoDownloads(); else Open(Pins.XrDevUrl);
+                if(id=="romeo") ShowRomeoDownloads(); else Open(Pins.XrReleaseUrl);
             }));
             AutomationProperties.SetName(source,id+" Open downloads");
             source.ToolTip="Open download sources, then select the downloaded archive with Browse";
@@ -357,10 +357,14 @@ public partial class MainWindow : Window
         };
         author.Click += (_,_) => Open(author.NavigateUri.AbsoluteUri);
         byline.Inlines.Add(author);
-        Label(0,122,530,51,ready ? "Check a mod to enable it. Missing mods and required dependencies download from ModDB." :
+        bool oldXr=ready && XrUpdate.Needed(stack!);
+        Label(0,122,oldXr ? 340 : 530,51,oldXr ? "xrRazom "+Pins.XrVersion+" is needed. Update it here. Everyone in your group must do the same." : ready ? "Check a mod to enable it. Missing mods and required dependencies download from ModDB." :
             "Select a ROMEO installation with xrRazom enabled in Settings.",18);
         Info(109,35,"Co-op add-ons","These mods use xrRazom. Enabling DANTE, Persistent Stalkers, Med Bag or Private Backrooms also enables Master Core. Disable those mods before disabling Master Core.");
         var feedback=Label(0,564,530,30,"",17);
+        if(oldXr)
+            Outline(Action(Page,350,126,180,34,"UPDATE XRRAZOM",async ()=>await ChangeExtra("Update xrRazom",
+                token=>XrUpdate.RunAsync(stack!,message=>Dispatcher.Invoke(()=>feedback.Text=message),token).GetAwaiter().GetResult())));
         using var checks=new CancellationTokenSource();
         addonChecks=checks;
         var pending=new List<Task>();
@@ -597,7 +601,7 @@ public partial class MainWindow : Window
             InstallCoOp=settings.CoOp, DownloadGamma=settings.GammaSource=="Download", DownloadAnomaly=settings.AnomalySource=="Download",
             CreateSnapshots=settings.CreateSnapshots,PreserveUser=settings.PreserveUser,PreserveMcm=settings.PreserveMcm };
         var engine=new InstallPipeline(new PipelineCallbacks {
-            PickXrArchive=()=>PickBrowserDownload("xrRazom 1.5 dev (HotshotMods)", Pins.XrDevUrl),
+            PickXrArchive=()=>PickBrowserDownload(Pins.XrFileName, Pins.XrReleaseUrl),
             AskPlayerName=()=>Dispatcher.Invoke(()=>AskPlayerName()),
             Log=line=>journal.Add(line.Display),
             Progress=p=>Dispatcher.Invoke(()=>{percent=Math.Clamp(p.Percent,0,100); status=$"{percent}%   {p.Step}\n{p.Detail}"; if(statusView!=null) statusView.Text=status; if(meter!=null) meter.Value=percent;}),

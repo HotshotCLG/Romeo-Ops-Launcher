@@ -588,7 +588,7 @@ public sealed partial class InstallPipeline
         var zip = await GetXrArchiveAsync(http, layout, archive, cancellationToken).ConfigureAwait(false);
         if (await RetainArchiveAsync(zip, downloads, Pins.XrFileName, cancellationToken))
             _log.Info("Retained xrRazom in GAMMA\\downloads.");
-        var extract = Path.Combine(layout.Staging, "xrRazom-1.5-Slim");
+        var extract = Path.Combine(layout.Staging, "xrRazom-Slim");
         await ExtractAsync(sevenZip, zip, extract, cancellationToken).ConfigureAwait(false);
         var root = ArchiveLayout.FindBundleRoot(extract, new[] { "Anomaly", "gamedata" });
         foreach (var sub in new[] { "bin", "gamedata" })
@@ -612,12 +612,13 @@ public sealed partial class InstallPipeline
 
         await CopyTreeAsync(Path.Combine(root, "Anomaly", "bin"), Path.Combine(layout.Anomaly, "bin"), cancellationToken).ConfigureAwait(false);
         await CopyTreeAsync(Path.Combine(root, "Anomaly", "gamedata"), Path.Combine(layout.Anomaly, "gamedata"), cancellationToken).ConfigureAwait(false);
-        await CopyTreeAsync(Path.Combine(root, "gamedata"), Path.Combine(layout.XrModDir, "gamedata"), cancellationToken).ConfigureAwait(false);
-        // Fork: the dev build keeps its GAMMA-only files in a separate folder (its FOMOD "G.A.M.M.A." option).
-        var gamma = Path.Combine(root, "gamma", "gamedata");
-        if (!Directory.Exists(gamma))
-            throw new PipelineException(@"xrRazom archive is missing gamma\gamedata.");
-        await CopyTreeAsync(gamma, Path.Combine(layout.XrModDir, "gamedata"), cancellationToken).ConfigureAwait(false);
+        // Fork: the same folders its MO2 installer picks for GAMMA, in the same order.
+        foreach (var part in XrUpdate.ModParts)
+        {
+            if (!Directory.Exists(Path.Combine(root, part)))
+                throw new PipelineException("xrRazom archive is missing " + part + ".");
+            await CopyTreeAsync(Path.Combine(root, part), Path.Combine(layout.XrModDir, "gamedata"), cancellationToken).ConfigureAwait(false);
+        }
         RemoveLegacy(layout.XrModDir);
 
         Directory.CreateDirectory(layout.Backups);
@@ -636,7 +637,7 @@ public sealed partial class InstallPipeline
         ArchiveReference.Record(layout.State, "xrrazom", zip);
         new StateStore(layout.State).Complete("04-xrrazom");
         TryDeleteDirectory(extract);
-        _log.Success("xrRazom 1.5 Slim installed. Priority is xrRazom, then Teepo's Speed Fix.");
+        _log.Success("xrRazom " + Pins.XrVersion + " Slim installed. Priority is xrRazom, then Teepo's Speed Fix.");
         Report(_rangeEnd);
     }
 
@@ -657,7 +658,7 @@ public sealed partial class InstallPipeline
 
         if (requested != null) throw new PipelineException("Selected xrRazom ZIP was not found: " + requested);
 
-        // Fork: fetch the dev build from its GitHub release; fall back to picking the file by hand.
+        // Fork: fetch the pinned build from its GitHub release; fall back to picking the file by hand.
         _log.Info("Downloading " + Pins.XrFileName + " from GitHub.");
         try
         {
@@ -681,7 +682,7 @@ public sealed partial class InstallPipeline
         var local = _callbacks.PickXrArchive == null ? null : await _callbacks.PickXrArchive().ConfigureAwait(false);
         cancellationToken.ThrowIfCancellationRequested();
         if (local == null)
-            throw new PipelineException("Download " + Pins.XrFileName + " (in HotshotMods: " + Pins.XrDevUrl + "), select it under Settings > xrRazom > Local, then Resume Install.");
+            throw new PipelineException("Download " + Pins.XrFileName + " from " + Pins.XrReleaseUrl + ", select it under Settings > xrRazom > Local, then Resume Install.");
         FileHasher.AssertMatch(local, "MD5", Pins.XrMd5);
         return local;
     }
@@ -836,13 +837,18 @@ public sealed partial class InstallPipeline
                     await RunAsync(sevenZip, new[] { "t", partial }, cancellationToken, reportProgress: false, announce: false).ConfigureAwait(false);
                     File.Move(partial, destination);
                 }
-                catch
+                catch (Exception ex)
                 {
                     if (File.Exists(partial))
                     {
                         try { File.Delete(partial); } catch { }
                     }
-                    throw;
+                    if (ex is OperationCanceledException || cancellationToken.IsCancellationRequested) throw;
+                    // Fork: these are only spare copies for MO2's Reinstall, so a full disk must not stop the install.
+                    _log.Warning("Could not pack a spare copy of " + name + ". The mod itself is installed. Skipping the remaining spare copies.");
+                    _log.Detail(ex.Message);
+                    create = false;
+                    continue;
                 }
             }
 

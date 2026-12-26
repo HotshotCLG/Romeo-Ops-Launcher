@@ -11,8 +11,8 @@ public sealed record CoopSetup(int Format,string XrVersion,string EngineHash,str
         var engine = Path.Combine(stack.Layout.Anomaly,"bin","AnomalyDX11AVX.exe");
         var hash = File.Exists(engine) ? FileHasher.Compute(engine,"SHA256") : "Missing";
         var known = stack.CoOp && File.Exists(engine) && ModdedAnomaly.KnownOverlay(stack.Layout.Anomaly,engine,true);
-        var version = !stack.CoOp ? "Disabled" : known ? "1.5 Slim" : "Unrecognized build";
-        var enabled = File.ReadLines(stack.Profile).Where(s=>s.Length>1 && s.StartsWith('+')).Select(s=>s[1..]).ToArray();
+        var version = !stack.CoOp ? "Disabled" : known ? Pins.XrVersion + " Slim" : "Unrecognized build";
+        var enabled = File.ReadLines(stack.Profile).Where(s=>s.Length>1 && s.StartsWith('+')).Select(s=>s[1..]).Where(Shared).ToArray();
         var mods = Path.Combine(stack.Layout.Gamma,"mods");
         var releases = new Dictionary<string,ModRelease>(StringComparer.OrdinalIgnoreCase);
         foreach (var name in enabled.Where(ValidName))
@@ -25,6 +25,9 @@ public sealed record CoopSetup(int Format,string XrVersion,string EngineHash,str
         }
         return new(2,version,hash,CoopAddon.Catalog.Where(a=>CoopAddon.Enabled(stack,a)).Select(a=>a.Name).ToArray(),enabled,releases);
     }
+
+    // Fork: low-res textures are each player's own choice, so they are left out of exports and comparisons.
+    internal static bool Shared(string name) => !name.Equals(TextureShrinker.Mod,StringComparison.OrdinalIgnoreCase);
 
     internal static bool ValidName(string name) => !string.IsNullOrWhiteSpace(name) && name.Length <= 255 &&
         name != "." && name != ".." && !name.EndsWith('.') && !name.EndsWith(' ') &&
@@ -46,7 +49,7 @@ public sealed record CoopSetup(int Format,string XrVersion,string EngineHash,str
                 release.Sha256 is { } h && (h.Length != 64 || !h.All(Uri.IsHexDigit)))
                 throw new InvalidDataException("Invalid mod release metadata.");
         }
-        return setup with { Releases = releases };
+        return setup with { Releases = releases, LoadOrder = setup.LoadOrder.Where(Shared).ToArray() };
     }
     public string Compare(CoopSetup friend)
     {

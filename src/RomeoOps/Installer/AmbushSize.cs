@@ -38,7 +38,7 @@ public static class AmbushSize
     private static bool IsCopy(InstallLayout layout, string name) =>
         File.Exists(Path.Combine(layout.Gamma, "mods", name, Script));
 
-    private static void Extract(InstallLayout layout)
+    internal static void Extract(InstallLayout layout)
     {
         var work = Path.Combine(layout.Staging, "ambush-" + Guid.NewGuid().ToString("N"));
         try
