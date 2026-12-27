@@ -18,7 +18,7 @@ public sealed record InstalledAddon(string Folder,bool Enabled,string? Version,s
             var name=entry[1..];
             if(name!=Path.GetFileName(name) || name is "." or "..") continue;
             var folder=Path.Combine(mods,name);
-            if(!File.Exists(Path.Combine(folder,"gamedata","scripts",addon.Script))) continue;
+            if(!CoopAddon.Supplies(folder,addon)) continue;
             var ini=Path.Combine(folder,"meta.ini");
             var version=File.Exists(ini) ? ReadVersion(File.ReadLines(ini)) : null;
             return new(folder,entry[0]=='+',version,Stamp(folder,".romeo-release",64),Stamp(folder,".romeo-release.md5",32));

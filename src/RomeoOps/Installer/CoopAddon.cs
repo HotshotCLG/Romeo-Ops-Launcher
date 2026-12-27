@@ -19,12 +19,15 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
 
     internal static string Ledger(InstallLayout layout) => Path.Combine(layout.State,"meemaster-enabled.txt");
     private static string Marker(string folder, CoopAddon addon) => Path.Combine(folder,"gamedata","scripts",addon.Script);
+    // Fork: our Multiplayer Settings update carries its own copy of that add-on's script.
+    internal static bool Supplies(string folder, CoopAddon addon) =>
+        File.Exists(Marker(folder,addon)) && !PopulationScaling.IsCopy(folder);
     public static bool Enabled(ExistingStack stack, CoopAddon addon) => ActiveFolder(stack,addon) != null;
     private static string? ActiveFolder(ExistingStack stack, CoopAddon addon)
     {
         var mods = Path.Combine(stack.Layout.Gamma,"mods");
         return File.ReadLines(stack.Profile).Where(line => line.StartsWith('+') && line.Length > 1
-            && Path.GetFileName(line[1..]) == line[1..] && File.Exists(Marker(Path.Combine(mods,line[1..]),addon))).Select(line=>line[1..]).FirstOrDefault();
+            && Path.GetFileName(line[1..]) == line[1..] && Supplies(Path.Combine(mods,line[1..]),addon)).Select(line=>line[1..]).FirstOrDefault();
     }
     public static void RequireIdle(InstallLayout layout)
     {
@@ -131,6 +134,8 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
                 }
                 File.WriteAllLines(ledger+".new",managed);
                 File.Move(ledger+".new",ledger,true);
+                // Fork: Multiplayer Settings always comes with our update.
+                if(enable!=false && picks.Contains(PopulationScaling.Base)) PopulationScaling.Prepare(layout);
                 Restore(layout,stack.Profile,changes);
                 // Fork: freshly built rooms are shared, so bring along what this player stored in the old ones.
                 if(prepared.Any(item=>File.Exists(Path.Combine(item.Destination,"gamedata","scripts",BackroomsBuild.Script))))
@@ -165,7 +170,7 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
             {
                 var name = entry.StartsWith('-') ? entry[1..] : entry;
                 if (name.Length == 0 || name != Path.GetFileName(name) || name is "." or "..") continue;
-                if (!Catalog.Any(a => File.Exists(Marker(Path.Combine(layout.Gamma, "mods", name), a)))) continue;
+                if (!Catalog.Any(a => Supplies(Path.Combine(layout.Gamma, "mods", name), a))) continue;
                 managed.Add(name);
                 if (changed == null || changed.Contains(name))
                     desired[name] = entry.StartsWith('-') ? entry : "+" + name;
@@ -206,6 +211,7 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
         other.InsertRange(other.TakeWhile(line => line.StartsWith('#')).Count(), block);
         if (other.Remove("+" + Pins.PatchModName))
             other.Insert(other.TakeWhile(line => line.StartsWith('#')).Count(), "+" + Pins.PatchModName);
+        PopulationScaling.Place(layout, other);
         Directory.CreateDirectory(Path.Combine(layout.Gamma, "mods", LauncherSeparator));
         if (original.SequenceEqual(other)) return;
 

@@ -385,6 +385,11 @@ public partial class MainWindow : Window
                 Action(Page,440,y+7,90,32,"UPDATE",async ()=>await ChangeExtra("Private Backrooms",
                     token=>BackroomsBuild.Rebuild(stack!,local,message=>Dispatcher.Invoke(()=>feedback.Text=message),token).GetAwaiter().GetResult()));
             }
+            else if(ready && addon==PopulationScaling.Base && PopulationScaling.Outdated(stack!))
+            {
+                line.Text="Update: more enemies with more players.";
+                Action(Page,440,y+7,90,32,"UPDATE",async ()=>await ChangeExtra("Multiplayer Settings",_=>PopulationScaling.Update(stack!)));
+            }
             else if(local!=null && ready) pending.Add(CheckRelease(addon,local,line,y));
         }
         var small=Put(Page,new CheckBox { Content="Low-res textures (less video memory)", FontSize=21,FontFamily=Condensed,

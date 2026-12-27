@@ -48,8 +48,8 @@ public sealed class CoopMatch
                     }
                 }
             }
-            // Fork: this mod is built into the launcher, so it never has to be installed by hand.
-            bool bundled = !present && Names.Equals(name,AmbushSize.Mod);
+            // Fork: these mods are built into the launcher, so they never have to be installed by hand.
+            bool bundled = !present && (Names.Equals(name,AmbushSize.Mod) || Names.Equals(name,PopulationScaling.Mod));
             if (bundled) result.actions.Add("Install "+name);
             if (present || bundled || result.downloads.Any(a=>Names.Equals(a.Folder,name)))
             {
@@ -66,7 +66,7 @@ public sealed class CoopMatch
 
         bool Supplies(string name, CoopAddon addon) =>
             result.downloads.Any(a=>a==addon && Names.Equals(name,a.Folder)) ||
-            (installed.Contains(name) && File.Exists(Path.Combine(mods,name,"gamedata","scripts",addon.Script)));
+            (installed.Contains(name) && CoopAddon.Supplies(Path.Combine(mods,name),addon));
         if (!desired.Any(name=>Supplies(name,CoopAddon.Catalog[0])))
         {
             foreach (var name in desired.Where(n=>CoopAddon.Catalog.Any(a=>a.NeedsCore && Supplies(n,a))).ToArray())
@@ -150,6 +150,7 @@ public sealed class CoopMatch
         token.ThrowIfCancellationRequested();
         if (target.LoadOrder.Contains(AmbushSize.Mod,Names) && !Directory.Exists(Path.Combine(stack.Layout.Gamma,"mods",AmbushSize.Mod)))
             AmbushSize.Extract(stack.Layout);
+        if (target.LoadOrder.Contains(PopulationScaling.Mod,Names)) PopulationScaling.Prepare(stack.Layout);
         var fresh=Plan(stack,target);
         if (fresh.downloads.Count>0) throw new IOException("A requested release is still missing. Compare the setup again.");
         var original=File.ReadAllLines(stack.Profile);

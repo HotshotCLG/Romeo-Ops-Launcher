@@ -13,6 +13,6 @@ Installs STALKER Anomaly, GAMMA, ROMEO and xrRazom co-op with our group's setup.
 
 If it stops, open it again and click **Resume Install**.
 
-**Already installed?** Download the new `RomeoOps.exe`, close the game and Mod Organizer, then open **Add-ons** and click **Update xrRazom**. Everyone in a session needs the same xrRazom version. If you use Private Backrooms, click **Update** next to it too. All five doors (Rookie Village, Bar, Jupiter, Great Swamps and Army Warehouses) then open the same room, and your stored items are moved into it.
+**Already installed?** Download the new `RomeoOps.exe`, close the game and Mod Organizer, then open **Add-ons** and click **Update xrRazom**. Everyone in a session needs the same xrRazom version. If you use Private Backrooms, click **Update** next to it too. All five doors (Rookie Village, Bar, Jupiter, Great Swamps and Army Warehouses) then open the same room, and your stored items are moved into it. If **Multiplayer Settings** shows an **Update** button, click that as well. It adds more enemies as more players join, and matches the light version.
 
 This is an unofficial fork of [Romeo Ops Launcher](https://github.com/itszuff/Romeo-Ops-Launcher) by itszuff. Don't ask the original authors for help with this version. All mods belong to their authors.
