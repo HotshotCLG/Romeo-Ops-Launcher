@@ -58,5 +58,17 @@
     "ceiling_texture": "crete\\crete_beton_7.dds",
     "door_coordinates": "-181.57,0.83,-319.13,0",
     "add_door": true
+  },
+  "l08_yantar": {
+    "id": "yantar_bunker",
+    "placement_point": "33,,-270",
+    "room_size": "10,8",
+    "storage": "shared_room",
+    "rooms": 5,
+    "floor_texture": "crete\\crete_floor4a.dds",
+    "wall_texture": "crete\\crete_walls_old_01.dds",
+    "ceiling_texture": "crete\\crete_beton_4.dds",
+    "door_coordinates": "32.6,-11.73,-270.33,180",
+    "add_door": false
   }
 }
