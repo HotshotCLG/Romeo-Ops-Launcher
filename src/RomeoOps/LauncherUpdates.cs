@@ -10,8 +10,9 @@ namespace RomeoOps;
 
 public partial class MainWindow
 {
-    private const long RepositoryId = 1460555611;
-    private const string AssetName = "Romeo-Ops-Launcher.exe";
+    // Fork: our own releases, never the upstream ones. The build workflow names them v3.0.<build number>.
+    private const string Repository = "HotshotCLG/Romeo-Ops-Launcher";
+    private const string AssetName = "RomeoOps.exe";
     private static readonly Version InstalledVersion = typeof(MainWindow).Assembly.GetName().Version!;
     private static readonly HttpClient Releases = new()
     {
@@ -24,9 +25,6 @@ public partial class MainWindow
 
     private async Task CheckLauncherUpdate(bool manual)
     {
-        // Fork: never replace this build with the upstream release.
-        if (manual) MessageBox.Show(this, "Updates are turned off in this fork.", "Launcher updates");
-        return;
         if (checkingRelease || operation != null) return;
         checkingRelease = true;
         Border? overlay = null;
@@ -35,7 +33,7 @@ public partial class MainWindow
         {
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(12));
             using var release = JsonDocument.Parse(await Releases.GetStringAsync(
-                $"https://api.github.com/repositories/{RepositoryId}/releases/latest", timeout.Token));
+                $"https://api.github.com/repos/{Repository}/releases/latest", timeout.Token));
             if (!IsVisible || !IsEnabled || operation != null) return;
             var root = release.RootElement;
             var tag = root.GetProperty("tag_name").GetString() ?? "";
@@ -50,13 +48,13 @@ public partial class MainWindow
             var asset = root.GetProperty("assets").EnumerateArray().Single(a => a.GetProperty("name").GetString() == AssetName);
             if (!Uri.TryCreate(asset.GetProperty("browser_download_url").GetString(), UriKind.Absolute, out var assetUri)
                 || assetUri.Scheme != Uri.UriSchemeHttps || assetUri.Host != "github.com" || !assetUri.IsDefaultPort
-                || !assetUri.AbsolutePath.EndsWith($"/releases/download/{tag}/{AssetName}", StringComparison.Ordinal))
+                || !assetUri.AbsolutePath.Equals($"/{Repository}/releases/download/{tag}/{AssetName}", StringComparison.Ordinal))
                 throw new InvalidDataException("GitHub returned an unexpected release download URL.");
             string url = assetUri.AbsoluteUri;
             string digest = asset.GetProperty("digest").GetString() ?? "";
             if (!System.Text.RegularExpressions.Regex.IsMatch(digest, @"^sha256:[A-Fa-f0-9]{64}$"))
                 throw new InvalidDataException("GitHub has not provided a SHA-256 digest for this release.");
-            if (MessageBox.Show(this, $"Romeo Ops Launcher {version} is available. Download it and restart now?",
+            if (MessageBox.Show(this, $"Romeo Ops Launcher {version} is available. Download it and restart now?\n\nAfterwards, open Add-ons and click any UPDATE buttons.",
                 "Launcher update", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
 
             installingRelease = true;

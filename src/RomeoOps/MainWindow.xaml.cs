@@ -173,7 +173,7 @@ public partial class MainWindow : Window
         Label(0,90,295,40,"ROMEO OPS LAUNCHER",30,true);
         Label(310,96,220,30,$"Installed version {InstalledVersion.ToString(3)}",22).Foreground = Red;
         Label(0,142,510,56,"Install, verify and play the ROMEO stack for S.T.A.L.K.E.R. Anomaly, with GAMMA and optional xrRazom co-op.",20);
-        Action(Page,0,210,120,36,"CHANGELOG",()=>Open(repository + "/releases"));
+        Action(Page,0,210,120,36,"CHANGELOG",()=>Open($"https://github.com/{Repository}/releases"));
         if (IsPortableRelease)
             Outline(Action(Page,126,210,157,36,"CHECK FOR UPDATES",async () => await CheckLauncherUpdate(true)));
         Outline(Action(Page,289,210,114,36,"JOIN DISCORD",()=>Open(Pins.DiscordUrl)));

@@ -13,16 +13,17 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 9.0.x
-      - run: dotnet publish src/RomeoOps/RomeoOps.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o out
+      - run: dotnet publish src/RomeoOps/RomeoOps.csproj -c Release -r win-x64 --self-contained true -p:Version=3.0.${{ github.run_number }} -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o out
       - uses: actions/upload-artifact@v4
         with:
           name: Romeo-Ops-Launcher-fork
           path: out/*.exe
-      # Actions > Build launcher > Run workflow publishes the download for players.
+      # Every push is published, and launchers offer it to players when they open.
+      # Put [test] in the commit message to only build it. Run workflow publishes it later.
       - name: Publish release
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[test]')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "launcher-${{ github.run_number }}" out/RomeoOps.exe --target "${{ github.sha }}" --latest --title "Stalker Romeo co-op launcher (build ${{ github.run_number }})" --notes-file .github/release-notes.md
+        run: gh release create "v3.0.${{ github.run_number }}" out/RomeoOps.exe --target "${{ github.sha }}" --latest --title "Stalker Romeo co-op launcher 3.0.${{ github.run_number }}" --notes-file .github/release-notes.md
