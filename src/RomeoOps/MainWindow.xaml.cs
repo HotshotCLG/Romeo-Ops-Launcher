@@ -390,7 +390,13 @@ public partial class MainWindow : Window
                 line.Text="Update: more enemies with more players.";
                 Action(Page,440,y+7,90,32,"UPDATE",async ()=>await ChangeExtra("Multiplayer Settings",_=>PopulationScaling.Update(stack!)));
             }
-            else if(local!=null && ready) pending.Add(CheckRelease(addon,local,line,y));
+            else if(ready && addon==StalkerSync.Base && StalkerSync.Outdated(stack!))
+            {
+                line.Text="Rollback fix and character saves.";
+                Action(Page,440,y+7,90,32,"UPDATE",async ()=>await ChangeExtra("Persistent Stalkers",_=>StalkerSync.Update(stack!)));
+            }
+            else if(local!=null && ready) pending.Add(CheckRelease(addon,local,line,y,
+                addon==StalkerSync.Base && StalkerSync.Unsupported(stack!) ? "Co-op fix is off for this version" : local.Caption));
         }
         var small=Put(Page,new CheckBox { Content="Low-res textures (less video memory)", FontSize=21,FontFamily=Condensed,
             IsChecked=stack!=null && TextureShrinker.Enabled(stack), IsEnabled=stack!=null },0,506,430,30);
@@ -431,20 +437,20 @@ public partial class MainWindow : Window
             if(closing) Close(); else Show("Add-ons");
         }
 
-        async Task CheckRelease(CoopAddon addon,InstalledAddon local,TextBlock line,int y)
+        async Task CheckRelease(CoopAddon addon,InstalledAddon local,TextBlock line,int y,string caption)
         {
             using var timeout=CancellationTokenSource.CreateLinkedTokenSource(checks.Token);
             timeout.CancelAfter(TimeSpan.FromSeconds(30));
-            line.Text=local.Caption+" · Checking ModDB...";
+            line.Text=caption+" · Checking ModDB...";
             try
             {
                 var result=await Task.Run(()=>ModDbRelease.Check(addon,local,timeout.Token),timeout.Token);
                 if(checks.IsCancellationRequested) return;
-                line.Text=local.Caption+" · "+result;
+                line.Text=caption+" · "+result;
                 if(result=="Different release available" && Path.GetFileName(local.Folder).Equals(addon.Folder,StringComparison.OrdinalIgnoreCase))
                     Action(Page,440,y+7,90,32,"UPDATE",async ()=>await Change(addon,local.Enabled,true));
             }
-            catch(Exception) { if(!checks.IsCancellationRequested) line.Text=local.Caption+" · Update status unavailable"; }
+            catch(Exception) { if(!checks.IsCancellationRequested) line.Text=caption+" · Update status unavailable"; }
         }
 
         async Task Change(CoopAddon addon,bool enabled,bool update)

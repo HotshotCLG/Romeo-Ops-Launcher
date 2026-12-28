@@ -19,9 +19,9 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
 
     internal static string Ledger(InstallLayout layout) => Path.Combine(layout.State,"meemaster-enabled.txt");
     private static string Marker(string folder, CoopAddon addon) => Path.Combine(folder,"gamedata","scripts",addon.Script);
-    // Fork: our Multiplayer Settings update carries its own copy of that add-on's script.
+    // Fork: our Multiplayer Settings update and Persistent Stalkers fix carry their own copies of those add-ons' scripts.
     internal static bool Supplies(string folder, CoopAddon addon) =>
-        File.Exists(Marker(folder,addon)) && !PopulationScaling.IsCopy(folder);
+        File.Exists(Marker(folder,addon)) && !PopulationScaling.IsCopy(folder) && !StalkerSync.IsCopy(folder);
     public static bool Enabled(ExistingStack stack, CoopAddon addon) => ActiveFolder(stack,addon) != null;
     private static string? ActiveFolder(ExistingStack stack, CoopAddon addon)
     {
@@ -136,6 +136,8 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
                 File.Move(ledger+".new",ledger,true);
                 // Fork: Multiplayer Settings always comes with our update.
                 if(enable!=false && picks.Contains(PopulationScaling.Base)) PopulationScaling.Prepare(layout);
+                // Fork: and Persistent Stalkers with our co-op fix.
+                if(enable!=false && picks.Contains(StalkerSync.Base)) StalkerSync.Prepare(layout);
                 Restore(layout,stack.Profile,changes);
                 // Fork: freshly built rooms are shared, so bring along what this player stored in the old ones.
                 if(prepared.Any(item=>File.Exists(Path.Combine(item.Destination,"gamedata","scripts",BackroomsBuild.Script))))
@@ -212,6 +214,7 @@ public sealed record CoopAddon(string Name, string Slug, string Script, bool Nee
         if (other.Remove("+" + Pins.PatchModName))
             other.Insert(other.TakeWhile(line => line.StartsWith('#')).Count(), "+" + Pins.PatchModName);
         PopulationScaling.Place(layout, other);
+        StalkerSync.Place(layout, other);
         Directory.CreateDirectory(Path.Combine(layout.Gamma, "mods", LauncherSeparator));
         if (original.SequenceEqual(other)) return;
 

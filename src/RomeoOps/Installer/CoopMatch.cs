@@ -49,7 +49,7 @@ public sealed class CoopMatch
                 }
             }
             // Fork: these mods are built into the launcher, so they never have to be installed by hand.
-            bool bundled = !present && (Names.Equals(name,AmbushSize.Mod) || Names.Equals(name,PopulationScaling.Mod));
+            bool bundled = !present && (Names.Equals(name,AmbushSize.Mod) || Names.Equals(name,PopulationScaling.Mod) || Names.Equals(name,StalkerSync.Mod));
             if (bundled) result.actions.Add("Install "+name);
             if (present || bundled || result.downloads.Any(a=>Names.Equals(a.Folder,name)))
             {
@@ -151,6 +151,7 @@ public sealed class CoopMatch
         if (target.LoadOrder.Contains(AmbushSize.Mod,Names) && !Directory.Exists(Path.Combine(stack.Layout.Gamma,"mods",AmbushSize.Mod)))
             AmbushSize.Extract(stack.Layout);
         if (target.LoadOrder.Contains(PopulationScaling.Mod,Names)) PopulationScaling.Prepare(stack.Layout);
+        if (target.LoadOrder.Contains(StalkerSync.Mod,Names)) StalkerSync.Prepare(stack.Layout);
         var fresh=Plan(stack,target);
         if (fresh.downloads.Count>0) throw new IOException("A requested release is still missing. Compare the setup again.");
         var original=File.ReadAllLines(stack.Profile);
